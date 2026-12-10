@@ -1,752 +1,472 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rayyan Play — Games &amp; Apps Store</title>
-    <meta name="description" content="Rayyan Play — Games and Apps Store.">
-    <meta name="application-name" content="Rayyan Play">
-    <meta property="og:title" content="Rayyan Play — Games &amp; Apps Store">
-    <meta property="og:site_name" content="Rayyan Play">
-    <meta property="og:image" content="logo.jpg">
-    <link rel="icon" type="image/jpeg" href="logo.jpg">
-    <link rel="apple-touch-icon" href="logo.jpg">
-    <style>
-        :root {
-            --bg: #f8fafc;
-            --surface: #ffffff;
-            --surface-2: #f1f5f9;
-            --text: #0f172a;
-            --muted: #5f6368;
-            --border: #e2e8f0;
-            --primary: #0b57d0;
-            --primary-hover: #0842a0;
-            --primary-soft: #e8f0fe;
-            --green: #0f766e;
-            --green-soft: #ccfbf1;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rayyan Play — Games &amp; Apps</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6fb;
+      color: #161b22;
+      min-height: 100vh;
+    }
 
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            padding-bottom: 60px;
-        }
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
 
-        /* Top Play Store Header */
-        header {
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 20;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-        }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
 
-        .top-bar {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 12px 20px 8px;
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 20px;
+    }
 
-        .store-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text);
-            cursor: pointer;
-            user-select: none;
-        }
+    .brand-logo img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+    }
 
-        .brand-logo-img {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            object-fit: cover;
-            border: 1px solid var(--border);
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
-        }
+    nav.tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-        .search-wrap {
-            flex: 1;
-            min-width: 240px;
-            position: relative;
-        }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+    }
 
-        .search-input {
-            width: 100%;
-            height: 44px;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: var(--surface-2);
-            padding: 0 18px 0 42px;
-            font-size: 0.95rem;
-            color: var(--text);
-            outline: none;
-            transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
-        }
+    .tab-btn.active {
+      background-color: #eef2ff;
+      color: #2563eb;
+    }
 
-        .search-input:focus {
-            background: var(--surface);
-            border-color: var(--primary);
-            box-shadow: 0 1px 6px rgba(11, 87, 208, 0.15);
-        }
+    .search-box {
+      display: flex;
+      align-items: center;
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 14px;
+      min-width: 240px;
+    }
 
-        .search-icon {
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--muted);
-            font-size: 0.95rem;
-            pointer-events: none;
-        }
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      color: #0f172a;
+    }
 
-        /* Category Tabs (Games, Apps, Publish) */
-        .nav-tabs {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            gap: 24px;
-            overflow-x: auto;
-        }
+    main {
+      max-width: 1040px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+    }
 
-        .nav-tab {
-            background: transparent;
-            border: none;
-            padding: 12px 4px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--muted);
-            cursor: pointer;
-            position: relative;
-            white-space: nowrap;
-            transition: color 0.15s;
-        }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
 
-        .nav-tab:hover {
-            color: var(--text);
-        }
+    .section-header h1 {
+      font-size: 24px;
+      color: #0f172a;
+    }
 
-        .nav-tab.active {
-            color: var(--primary);
-        }
+    .item-count {
+      font-size: 14px;
+      color: #64748b;
+    }
 
-        .nav-tab.active::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 3px;
-            border-radius: 3px 3px 0 0;
-            background: var(--primary);
-        }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
 
-        /* Main Container */
-        main {
-            max-width: 1180px;
-            margin: 24px auto 0;
-            padding: 0 20px;
-        }
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
 
-        .section-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 18px;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-        .section-head h1 {
-            font-size: 1.35rem;
-            font-weight: 600;
-        }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid #e2e8f0;
+      flex-shrink: 0;
+    }
 
-        .count-pill {
-            font-size: 0.82rem;
-            color: var(--muted);
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 5px 12px;
-            border-radius: 999px;
-        }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+    }
 
-        /* Play Store App/Game Grid */
-        .store-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-            gap: 16px;
-        }
+    .card-meta {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 2px;
+    }
 
-        .store-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            cursor: pointer;
-            transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
-        }
+    .card-desc {
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.45;
+    }
 
-        .store-card:hover {
-            transform: translateY(-2px);
-            border-color: #cbd5e1;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-        }
+    .btn-primary {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
-        .card-top {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+    }
 
-        .app-icon {
-            width: 58px;
-            height: 58px;
-            border-radius: 14px;
-            background: var(--primary-soft);
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.35rem;
-            font-weight: 700;
-            flex-shrink: 0;
-            overflow: hidden;
-        }
+    .empty-state {
+      background-color: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 40px 20px;
+      text-align: center;
+    }
 
-        .app-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+    .empty-state h2 {
+      font-size: 18px;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
 
-        .card-meta {
-            min-width: 0;
-        }
+    .empty-state p {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 18px;
+    }
 
-        .card-title {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+    .publish-form {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 22px;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
-        .card-dev {
-            font-size: 0.82rem;
-            color: var(--muted);
-            margin-top: 2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
 
-        .card-tag {
-            display: inline-block;
-            margin-top: 5px;
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: var(--green);
-            background: var(--green-soft);
-            padding: 2px 8px;
-            border-radius: 999px;
-        }
+    .form-group label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+    }
 
-        .card-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-top: 4px;
-        }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #0f172a;
+    }
 
-        .rating-text {
-            font-size: 0.8rem;
-            color: var(--muted);
-            font-weight: 500;
-        }
-
-        .install-btn {
-            background: var(--primary-soft);
-            color: var(--primary);
-            border: none;
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            transition: background 0.15s, color 0.15s;
-        }
-
-        .install-btn:hover {
-            background: var(--primary);
-            color: #ffffff;
-        }
-
-        /* Empty State */
-        .empty-box {
-            background: var(--surface);
-            border: 1px dashed #cbd5e1;
-            border-radius: 16px;
-            padding: 48px 24px;
-            text-align: center;
-        }
-
-        .empty-box h2 {
-            font-size: 1.15rem;
-            margin-bottom: 8px;
-        }
-
-        .empty-box p {
-            color: var(--muted);
-            font-size: 0.92rem;
-            max-width: 460px;
-            margin: 0 auto 20px;
-            line-height: 1.5;
-        }
-
-        .primary-btn {
-            background: var(--primary);
-            color: #ffffff;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 999px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .primary-btn:hover {
-            background: var(--primary-hover);
-        }
-
-        /* Publish Form Card */
-        .publish-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 24px;
-            max-width: 680px;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
-        }
-
-        .field {
-            margin-bottom: 14px;
-        }
-
-        .field label {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: var(--text);
-        }
-
-        .field input,
-        .field select,
-        .field textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 10px;
-            border: 1px solid #cbd5e1;
-            background: var(--bg);
-            color: var(--text);
-            font-size: 0.92rem;
-            outline: none;
-        }
-
-        .field input:focus,
-        .field select:focus,
-        .field textarea:focus {
-            border-color: var(--primary);
-            background: var(--surface);
-        }
-
-        .field textarea {
-            min-height: 90px;
-            resize: vertical;
-        }
-
-        .helper-box {
-            margin-top: 18px;
-            padding: 12px 14px;
-            border-radius: 10px;
-            background: var(--surface-2);
-            font-size: 0.82rem;
-            color: var(--muted);
-            line-height: 1.5;
-        }
-
-        /* Detail Modal */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.45);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            z-index: 50;
-        }
-
-        .modal-backdrop.open {
-            display: flex;
-        }
-
-        .modal-card {
-            background: var(--surface);
-            border-radius: 18px;
-            max-width: 500px;
-            width: 100%;
-            padding: 22px;
-            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
-        }
-
-        .modal-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 14px;
-        }
-
-        .close-btn {
-            background: var(--surface-2);
-            border: none;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            font-size: 1rem;
-            cursor: pointer;
-            color: var(--text);
-        }
-
-        .modal-desc {
-            font-size: 0.92rem;
-            color: #334155;
-            line-height: 1.55;
-            margin-bottom: 18px;
-        }
-
-        .modal-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-    </style>
+    .notice {
+      font-size: 13px;
+      color: #475569;
+      background-color: #f8fafc;
+      border-left: 3px solid #2563eb;
+      padding: 10px 12px;
+      border-radius: 6px;
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <div class="brand-group">
+      <a href="#games" class="brand-logo" id="brandLogoLink">
+        <img src="./icon.png" alt="Rayyan Play Icon" />
+        <span>Rayyan Play</span>
+      </a>
 
-    <header>
-        <div class="top-bar">
-            <div class="store-logo" onclick="selectTab('games')">
-                <img src="logo.jpg" alt="Rayyan Play Logo" class="brand-logo-img" onerror="this.style.display='none'">
-                <span>Rayyan Play</span>
-            </div>
-
-            <div class="search-wrap">
-                <span class="search-icon">&#128269;</span>
-                <input
-                    type="text"
-                    id="search-input"
-                    class="search-input"
-                    placeholder="Search Rayyan Play..."
-                    oninput="renderAll()"
-                >
-            </div>
-        </div>
-
-        <nav class="nav-tabs">
-            <button class="nav-tab active" data-tab="games" onclick="selectTab('games')">Games</button>
-            <button class="nav-tab" data-tab="apps" onclick="selectTab('apps')">Apps</button>
-            <button class="nav-tab" data-tab="publish" onclick="selectTab('publish')">Publish</button>
-        </nav>
-    </header>
-
-    <main>
-        <!-- GAMES TAB -->
-        <section id="section-games">
-            <div class="section-head">
-                <h1>Games</h1>
-                <span class="count-pill" id="games-count">0 items</span>
-            </div>
-            <div id="games-container"></div>
-        </section>
-
-        <!-- APPS TAB -->
-        <section id="section-apps" class="hidden">
-            <div class="section-head">
-                <h1>Apps</h1>
-                <span class="count-pill" id="apps-count">0 items</span>
-            </div>
-            <div id="apps-container"></div>
-        </section>
-
-        <!-- PUBLISH TAB -->
-        <section id="section-publish" class="hidden">
-            <div class="section-head">
-                <h1>Publish to Rayyan Play</h1>
-                <span class="count-pill">New Release</span>
-            </div>
-
-            <div class="publish-card">
-                <form id="publish-form" onsubmit="publishItem(event)">
-                    <div class="form-grid">
-                        <div class="field">
-                            <label for="pub-category">Section</label>
-                            <select id="pub-category" required>
-                                <option value="game">Games</option>
-                                <option value="app">Apps</option>
-                            </select>
-                        </div>
-
-                        <div class="field">
-                            <label for="pub-title">Name</label>
-                            <input type="text" id="pub-title" placeholder="Enter game or app name" required>
-                        </div>
-                    </div>
-
-                    <div class="form-grid">
-                        <div class="field">
-                            <label for="pub-developer">Developer</label>
-                            <input type="text" id="pub-developer" placeholder="Creator name" required>
-                        </div>
-
-                        <div class="field">
-                            <label for="pub-icon">Icon URL (Optional)</label>
-                            <input type="url" id="pub-icon" placeholder="https://...">
-                        </div>
-                    </div>
-
-                    <div class="field">
-                        <label for="pub-link">Play / Download URL</label>
-                        <input type="url" id="pub-link" placeholder="https://..." required>
-                    </div>
-
-                    <div class="field">
-                        <label for="pub-desc">About this item</label>
-                        <textarea id="pub-desc" placeholder="Write a short description..." required></textarea>
-                    </div>
-
-                    <button type="submit" class="primary-btn">Publish Item</button>
-                </form>
-
-                <div class="helper-box">
-                    <strong>Tip:</strong> Apni logo image ko <code>logo.jpg</code> naam se <code>index.html</code> ke saath rakhein. Naye items permanent live karne ke liye un entries ko <code>storeData</code> array mein daal kar commit karein.
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- DETAIL MODAL -->
-    <div id="detail-modal" class="modal-backdrop" onclick="closeModal(event)">
-        <div class="modal-card" onclick="event.stopPropagation()">
-            <div class="modal-top">
-                <div class="card-top">
-                    <div id="modal-icon" class="app-icon"></div>
-                    <div class="card-meta">
-                        <div id="modal-title" class="card-title"></div>
-                        <div id="modal-dev" class="card-dev"></div>
-                    </div>
-                </div>
-                <button class="close-btn" onclick="hideModal()">&#10005;</button>
-            </div>
-            <p id="modal-desc" class="modal-desc"></p>
-            <div class="modal-actions">
-                <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="primary-btn">Open</a>
-            </div>
-        </div>
+      <nav class="tabs" aria-label="Store sections">
+        <button type="button" class="tab-btn active" data-tab="games">Games</button>
+        <button type="button" class="tab-btn" data-tab="apps">Apps</button>
+        <button type="button" class="tab-btn" data-tab="publish">Publish</button>
+      </nav>
     </div>
 
-    <script>
-        // Filhaal bilkul khali rakha hai — jab nayi game/app banao to yahan add karte jana
-        const storeData = [];
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="Search Rayyan Play..." aria-label="Search Rayyan Play" />
+    </div>
+  </header>
 
-        let currentTab = "games";
+  <main id="mainContent"></main>
 
-        function selectTab(tab) {
-            currentTab = tab;
+  <script>
+    const storeData = [
+      {
+        id: "rs-browser",
+        title: "R/S Browser",
+        category: "apps",
+        version: "1.0",
+        description: "Fast aur lightweight browser app jo Rayyan Play par available hai.",
+        icon: "./icon.png",
+        url: "#"
+      }
+    ];
 
-            document.querySelectorAll(".nav-tab").forEach(btn => {
-                btn.classList.toggle("active", btn.dataset.tab === tab);
-            });
+    let activeTab = "games";
+    let searchQuery = "";
 
-            document.getElementById("section-games").classList.toggle("hidden", tab !== "games");
-            document.getElementById("section-apps").classList.toggle("hidden", tab !== "apps");
-            document.getElementById("section-publish").classList.toggle("hidden", tab !== "publish");
-        }
+    const mainContent = document.getElementById("mainContent");
+    const searchInput = document.getElementById("searchInput");
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const brandLogoLink = document.getElementById("brandLogoLink");
 
-        function getFilteredItems(category) {
-            const q = document.getElementById("search-input").value.trim().toLowerCase();
-            return storeData.filter(item => {
-                const matchesCategory = item.category === category;
-                const matchesQuery =
-                    !q ||
-                    item.title.toLowerCase().includes(q) ||
-                    item.developer.toLowerCase().includes(q) ||
-                    item.description.toLowerCase().includes(q);
-                return matchesCategory && matchesQuery;
-            });
-        }
+    function setActiveTab(tabName) {
+      activeTab = tabName;
+      tabButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      render();
+    }
 
-        function renderSection(category, containerId, countId, emptyTitle, emptyText) {
-            const container = document.getElementById(containerId);
-            const countEl = document.getElementById(countId);
-            const items = getFilteredItems(category);
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setActiveTab(btn.dataset.tab);
+      });
+    });
 
-            countEl.textContent = `${items.length} ${items.length === 1 ? "item" : "items"}`;
+    brandLogoLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      setActiveTab("games");
+    });
 
-            if (items.length === 0) {
-                container.innerHTML = `
-                    <div class="empty-box">
-                        <h2>${escapeHtml(emptyTitle)}</h2>
-                        <p>${escapeHtml(emptyText)}</p>
-                        <button class="primary-btn" onclick="selectTab('publish')">Publish New Item</button>
-                    </div>
-                `;
-                return;
-            }
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      if (activeTab === "publish" && searchQuery.length > 0) {
+        setActiveTab("games");
+      } else {
+        render();
+      }
+    });
 
-            const grid = document.createElement("div");
-            grid.className = "store-grid";
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text || "";
+      return div.innerHTML;
+    }
 
-            items.forEach(item => {
-                const card = document.createElement("div");
-                card.className = "store-card";
-                card.onclick = () => openModal(item);
+    function renderItemsList(category) {
+      const filtered = storeData.filter((item) => {
+        const matchesCategory = item.category === category;
+        const matchesSearch =
+          !searchQuery ||
+          item.title.toLowerCase().includes(searchQuery) ||
+          item.description.toLowerCase().includes(searchQuery);
+        return matchesCategory && matchesSearch;
+      });
 
-                const initial = escapeHtml((item.title || "?").charAt(0).toUpperCase());
-                const iconHtml = item.icon
-                    ? `<img src="${escapeAttr(item.icon)}" alt="${escapeAttr(item.title)}" onerror="this.parentElement.innerHTML='${initial}'">`
-                    : initial;
+      const headingText = category === "games" ? "Games" : "Apps";
+      const emptyTitle =
+        category === "games" ? "No games added yet" : "No apps added yet";
+      const emptySub =
+        category === "games"
+          ? "Jab tum apni nayi games bana kar add karoge ya publish karoge, yahan show hongi."
+          : "Jab tum apni nayi apps add karoge ya publish karoge, yahan show hongi.";
 
-                card.innerHTML = `
-                    <div class="card-top">
-                        <div class="app-icon">${iconHtml}</div>
-                        <div class="card-meta">
-                            <div class="card-title">${escapeHtml(item.title)}</div>
-                            <div class="card-dev">${escapeHtml(item.developer)}</div>
-                            <span class="card-tag">${category === "game" ? "Game" : "App"}</span>
-                        </div>
-                    </div>
-                    <div class="card-footer">
-                        <span class="rating-text">New</span>
-                        <a class="install-btn" href="${escapeAttr(item.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
-                            ${category === "game" ? "Play" : "Get"}
-                        </a>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
+      let bodyHtml = "";
+      if (filtered.length === 0) {
+        bodyHtml = `
+          <div class="empty-state">
+            <h2>${escapeHtml(emptyTitle)}</h2>
+            <p>${escapeHtml(emptySub)}</p>
+            <button type="button" class="btn-primary" id="emptyPublishBtn">Publish New Item</button>
+          </div>
+        `;
+      } else {
+        const cards = filtered
+          .map((item) => {
+            const safeUrl = escapeHtml(item.url || "#");
+            const safeIcon = escapeHtml(item.icon || "./icon.png");
+            return `
+              <article class="card">
+                <div class="card-top">
+                  <img class="card-icon" src="${safeIcon}" alt="${escapeHtml(item.title)} icon" />
+                  <div>
+                    <div class="card-title">${escapeHtml(item.title)}</div>
+                    <div class="card-meta">${escapeHtml(item.category.toUpperCase())} • v${escapeHtml(item.version || "1.0")}</div>
+                  </div>
+                </div>
+                <p class="card-desc">${escapeHtml(item.description)}</p>
+                <a class="btn-primary" href="${safeUrl}" target="_blank" rel="noopener noreferrer">Open / Download</a>
+              </article>
+            `;
+          })
+          .join("");
 
-            container.innerHTML = "";
-            container.appendChild(grid);
-        }
+        bodyHtml = `<div class="grid">${cards}</div>`;
+      }
 
-        function renderAll() {
-            renderSection(
-                "game",
-                "games-container",
-                "games-count",
-                "No games added yet",
-                "Jab tum apni nayi games bana kar add karoge ya publish karoge, yahan show hongi."
-            );
-            renderSection(
-                "app",
-                "apps-container",
-                "apps-count",
-                "No apps added yet",
-                "Yahan tumhare apps aur tools show honge."
-            );
-        }
+      mainContent.innerHTML = `
+        <div class="section-header">
+          <h1>${headingText}</h1>
+          <span class="item-count">${filtered.length} ${filtered.length === 1 ? "item" : "items"}</span>
+        </div>
+        ${bodyHtml}
+      `;
 
-        function publishItem(event) {
-            event.preventDefault();
+      const emptyPublishBtn = document.getElementById("emptyPublishBtn");
+      if (emptyPublishBtn) {
+        emptyPublishBtn.addEventListener("click", () => setActiveTab("publish"));
+      }
+    }
 
-            const category = document.getElementById("pub-category").value;
-            const title = document.getElementById("pub-title").value.trim();
-            const developer = document.getElementById("pub-developer").value.trim();
-            const icon = document.getElementById("pub-icon").value.trim();
-            const link = document.getElementById("pub-link").value.trim();
-            const description = document.getElementById("pub-desc").value.trim();
+    function renderPublishForm() {
+      mainContent.innerHTML = `
+        <div class="section-header">
+          <h1>Publish New Item</h1>
+        </div>
+        <form class="publish-form" id="publishForm">
+          <p class="notice">
+            Yahan add kiya gaya item abhi ke session mein foran dikh jata hai. Sab users ko hamesha dikhane ke liye isay <code>storeData</code> mein add kar ke GitHub par commit karo.
+          </p>
+          <div class="form-group">
+            <label for="itemTitle">Name</label>
+            <input type="text" id="itemTitle" required placeholder="Maslan: R/S Browser" />
+          </div>
+          <div class="form-group">
+            <label for="itemCategory">Category</label>
+            <select id="itemCategory">
+              <option value="apps">Apps</option>
+              <option value="games">Games</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="itemVersion">Version</label>
+            <input type="text" id="itemVersion" value="1.0" />
+          </div>
+          <div class="form-group">
+            <label for="itemDesc">Description</label>
+            <textarea id="itemDesc" rows="3" required placeholder="Game ya app ke baare mein mukhtasar detail likho..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="itemUrl">Link / Download URL</label>
+            <input type="text" id="itemUrl" value="#" placeholder="https://..." />
+          </div>
+          <button type="submit" class="btn-primary">Add to Store</button>
+        </form>
+      `;
 
-            if (!title || !developer || !link || !description) return;
+      const form = document.getElementById("publishForm");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("itemTitle").value.trim();
+        const category = document.getElementById("itemCategory").value;
+        const version = document.getElementById("itemVersion").value.trim() || "1.0";
+        const description = document.getElementById("itemDesc").value.trim();
+        const url = document.getElementById("itemUrl").value.trim() || "#";
 
-            storeData.unshift({ category, title, developer, icon, link, description });
-            renderAll();
-            document.getElementById("publish-form").reset();
-            selectTab(category === "game" ? "games" : "apps");
-        }
+        if (!title || !description) return;
 
-        function openModal(item) {
-            const initial = escapeHtml((item.title || "?").charAt(0).toUpperCase());
-            const modalIcon = document.getElementById("modal-icon");
-            modalIcon.innerHTML = item.icon
-                ? `<img src="${escapeAttr(item.icon)}" alt="${escapeAttr(item.title)}" onerror="this.parentElement.innerHTML='${initial}'">`
-                : initial;
+        storeData.push({
+          id: `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now()}`,
+          title,
+          category,
+          version,
+          description,
+          icon: "./icon.png",
+          url
+        });
 
-            document.getElementById("modal-title").textContent = item.title;
-            document.getElementById("modal-dev").textContent = item.developer;
-            document.getElementById("modal-desc").textContent = item.description;
-            document.getElementById("modal-link").href = item.link;
-            document.getElementById("detail-modal").classList.add("open");
-        }
+        setActiveTab(category);
+      });
+    }
 
-        function hideModal() {
-            document.getElementById("detail-modal").classList.remove("open");
-        }
+    function render() {
+      if (activeTab === "publish") {
+        renderPublishForm();
+      } else {
+        renderItemsList(activeTab);
+      }
+    }
 
-        function closeModal(event) {
-            if (event.target.id === "detail-modal") {
-                hideModal();
-            }
-        }
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        function escapeAttr(str) {
-            return String(str).replace(/"/g, "&quot;");
-        }
-
-        renderAll();
-    </script>
-
+    render();
+  </script>
 </body>
 </html>
