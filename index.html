@@ -6,6 +6,16 @@
   <title>Rayyan Play — Games &amp; Apps</title>
   <link rel="icon" type="image/png" href="./icon.png" />
   <style>
+    :root {
+      /* 0.5x animation speed: slow, smooth timing */
+      --anim-fast: 0.4s;
+      --anim-normal: 0.7s;
+      --anim-slow: 1s;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --play-green: #01875f;
+      --play-green-hover: #016e4d;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -17,6 +27,55 @@
       background-color: #f4f6fb;
       color: #161b22;
       min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @keyframes headerSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes sectionFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes softIconPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.22);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(37, 99, 235, 0);
+      }
+    }
+
+    @keyframes spinRing {
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     header {
@@ -31,6 +90,7 @@
       position: sticky;
       top: 0;
       z-index: 10;
+      animation: headerSlideDown var(--anim-normal) var(--ease-smooth) both;
     }
 
     .brand-group {
@@ -48,6 +108,11 @@
       color: #0f172a;
       font-weight: 700;
       font-size: 20px;
+      transition: transform var(--anim-normal) var(--ease-smooth);
+    }
+
+    .brand-logo:hover {
+      transform: translateY(-1px);
     }
 
     .brand-logo img {
@@ -56,6 +121,12 @@
       border-radius: 8px;
       object-fit: cover;
       border: 1px solid #cbd5e1;
+      animation: softIconPulse 4s ease-in-out infinite;
+      transition: transform var(--anim-normal) var(--ease-smooth);
+    }
+
+    .brand-logo:hover img {
+      transform: scale(1.06) rotate(-2deg);
     }
 
     nav.tabs {
@@ -73,11 +144,48 @@
       font-weight: 600;
       color: #475569;
       cursor: pointer;
+      transition:
+        background-color var(--anim-normal) var(--ease-smooth),
+        color var(--anim-normal) var(--ease-smooth),
+        transform var(--anim-fast) var(--ease-smooth);
+    }
+
+    .tab-btn:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      transform: translateY(-1px);
+    }
+
+    .tab-btn:active {
+      transform: scale(0.97);
     }
 
     .tab-btn.active {
       background-color: #eef2ff;
       color: #2563eb;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .device-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background-color: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .device-badge.desktop {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
     }
 
     .search-box {
@@ -87,7 +195,17 @@
       border: 1px solid #cbd5e1;
       border-radius: 999px;
       padding: 6px 14px;
-      min-width: 240px;
+      min-width: 220px;
+      transition:
+        border-color var(--anim-normal) var(--ease-smooth),
+        box-shadow var(--anim-normal) var(--ease-smooth),
+        background-color var(--anim-normal) var(--ease-smooth);
+    }
+
+    .search-box:focus-within {
+      background-color: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
     }
 
     .search-box input {
@@ -103,6 +221,10 @@
       max-width: 1040px;
       margin: 28px auto;
       padding: 0 18px 40px;
+    }
+
+    .view-transition {
+      animation: sectionFadeUp var(--anim-normal) var(--ease-smooth) both;
     }
 
     .section-header {
@@ -124,26 +246,79 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 18px;
     }
 
     .card {
       background-color: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      opacity: 0;
+      animation: cardEnter var(--anim-slow) var(--ease-smooth) forwards;
+      transition:
+        transform var(--anim-normal) var(--ease-smooth),
+        box-shadow var(--anim-normal) var(--ease-smooth),
+        border-color var(--anim-normal) var(--ease-smooth);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #cbd5e1;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
     }
 
     .card-top {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    /* Play Store circular progress wrapper around icon */
+    .icon-ring-wrap {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .progress-ring {
+      position: absolute;
+      inset: 0;
+      width: 58px;
+      height: 58px;
+      transform: rotate(-90deg);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .icon-ring-wrap.installing .progress-ring {
+      opacity: 1;
+    }
+
+    .progress-ring-bg {
+      fill: none;
+      stroke: #e2e8f0;
+      stroke-width: 3.5;
+    }
+
+    .progress-ring-fill {
+      fill: none;
+      stroke: var(--play-green);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-dasharray: 163.36;
+      stroke-dashoffset: 163.36;
+      transition: stroke-dashoffset 0.25s linear;
     }
 
     .card-icon {
@@ -152,7 +327,12 @@
       border-radius: 12px;
       object-fit: cover;
       border: 1px solid #e2e8f0;
-      flex-shrink: 0;
+      transition: transform 0.35s var(--ease-smooth), border-radius 0.35s ease;
+    }
+
+    .icon-ring-wrap.installing .card-icon {
+      transform: scale(0.72);
+      border-radius: 50%;
     }
 
     .card-title {
@@ -167,28 +347,79 @@
       margin-top: 2px;
     }
 
+    .install-status-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--play-green);
+      margin-top: 4px;
+      min-height: 16px;
+    }
+
     .card-desc {
       font-size: 14px;
       color: #334155;
       line-height: 1.45;
     }
 
+    .action-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
     .btn-primary {
-      display: inline-block;
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       text-align: center;
       text-decoration: none;
       background-color: #2563eb;
       color: #ffffff;
       border: none;
-      border-radius: 8px;
-      padding: 10px 14px;
+      border-radius: 999px;
+      padding: 10px 16px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+      transition:
+        background-color var(--anim-fast) var(--ease-smooth),
+        transform var(--anim-fast) var(--ease-smooth),
+        box-shadow var(--anim-normal) var(--ease-smooth);
     }
 
     .btn-primary:hover {
       background-color: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Play Store green button on Mobile */
+    .btn-install {
+      background-color: var(--play-green);
+    }
+
+    .btn-install:hover {
+      background-color: var(--play-green-hover);
+      box-shadow: 0 6px 14px rgba(1, 135, 95, 0.25);
+    }
+
+    .btn-cancel {
+      background-color: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-installed {
+      background-color: #eef2ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
     }
 
     .empty-state {
@@ -197,6 +428,7 @@
       border-radius: 14px;
       padding: 40px 20px;
       text-align: center;
+      animation: sectionFadeUp var(--anim-normal) var(--ease-smooth) both;
     }
 
     .empty-state h2 {
@@ -220,6 +452,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      animation: sectionFadeUp var(--anim-normal) var(--ease-smooth) both;
     }
 
     .form-group {
@@ -253,6 +486,31 @@
       padding: 10px 12px;
       border-radius: 6px;
     }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s var(--ease-smooth);
+      z-index: 50;
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
@@ -270,33 +528,66 @@
       </nav>
     </div>
 
-    <div class="search-box">
-      <input type="search" id="searchInput" placeholder="Search Rayyan Play..." aria-label="Search Rayyan Play" />
+    <div class="header-right">
+      <span class="device-badge" id="deviceBadge">Detecting...</span>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Search Rayyan Play..." aria-label="Search Rayyan Play" />
+      </div>
     </div>
   </header>
 
   <main id="mainContent"></main>
+  <div class="toast" id="toastBox"></div>
 
   <script>
+    // Yahan apni apps aur games ka direct APK download link daalein
     const storeData = [
       {
         id: "rs-browser",
         title: "R/S Browser",
         category: "apps",
         version: "1.0",
+        size: "12 MB",
         description: "Fast aur lightweight browser app jo Rayyan Play par available hai.",
         icon: "./icon.png",
-        url: "#"
+        apkUrl: "#"
       }
     ];
 
+    // Automatic Mobile / Android App vs Laptop / Desktop detection
+    const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+      navigator.userAgent
+    );
+
     let activeTab = "games";
     let searchQuery = "";
+    const activeTimers = {};
+    const installedState = JSON.parse(localStorage.getItem("rayyan_play_installed") || "{}");
 
     const mainContent = document.getElementById("mainContent");
     const searchInput = document.getElementById("searchInput");
     const tabButtons = document.querySelectorAll(".tab-btn");
     const brandLogoLink = document.getElementById("brandLogoLink");
+    const deviceBadge = document.getElementById("deviceBadge");
+    const toastBox = document.getElementById("toastBox");
+
+    if (isMobileDevice) {
+      deviceBadge.textContent = "Mobile Mode • Direct Install";
+      deviceBadge.classList.remove("desktop");
+    } else {
+      deviceBadge.textContent = "PC Mode • APK Download";
+      deviceBadge.classList.add("desktop");
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      toastBox.textContent = msg;
+      toastBox.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBox.classList.remove("show");
+      }, 3600);
+    }
 
     function setActiveTab(tabName) {
       activeTab = tabName;
@@ -332,6 +623,90 @@
       return div.innerHTML;
     }
 
+    function triggerApkDownload(item) {
+      if (!item.apkUrl || item.apkUrl === "#") {
+        showToast(`${item.title} ka APK link abhi set nahi hai (apkUrl mein link lagayein).`);
+        return;
+      }
+      const a = document.createElement("a");
+      a.href = item.apkUrl;
+      a.setAttribute("download", `${item.id}.apk`);
+      a.rel = "noopener noreferrer";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function startMobileInstall(itemId) {
+      const item = storeData.find((x) => x.id === itemId);
+      if (!item || activeTimers[itemId]) return;
+
+      const wrap = document.getElementById(`ring-wrap-${itemId}`);
+      const ringFill = document.getElementById(`ring-fill-${itemId}`);
+      const statusText = document.getElementById(`status-${itemId}`);
+      const actionRow = document.getElementById(`actions-${itemId}`);
+      const circumference = 163.36;
+
+      if (wrap) wrap.classList.add("installing");
+      if (statusText) statusText.textContent = "Pending...";
+
+      actionRow.innerHTML = `
+        <button type="button" class="btn-cancel" id="cancel-${itemId}">Cancel</button>
+      `;
+
+      document.getElementById(`cancel-${itemId}`).addEventListener("click", () => {
+        cancelMobileInstall(itemId);
+      });
+
+      let progress = 0;
+      activeTimers[itemId] = setInterval(() => {
+        progress += Math.floor(Math.random() * 14) + 8;
+        if (progress > 100) progress = 100;
+
+        if (ringFill) {
+          const offset = circumference - (progress / 100) * circumference;
+          ringFill.style.strokeDashoffset = offset;
+        }
+
+        if (progress < 85) {
+          if (statusText) statusText.textContent = `${progress}% of ${item.size || "15 MB"}`;
+        } else if (progress < 100) {
+          if (statusText) statusText.textContent = "Installing...";
+        } else {
+          clearInterval(activeTimers[itemId]);
+          delete activeTimers[itemId];
+
+          if (wrap) wrap.classList.remove("installing");
+          if (ringFill) ringFill.style.strokeDashoffset = circumference;
+          if (statusText) statusText.textContent = "Ready • Opening package installer";
+
+          installedState[itemId] = true;
+          localStorage.setItem("rayyan_play_installed", JSON.stringify(installedState));
+
+          actionRow.innerHTML = `
+            <button type="button" class="btn-primary btn-installed" id="reinstall-${itemId}">Install Again</button>
+          `;
+          document.getElementById(`reinstall-${itemId}`).addEventListener("click", () => {
+            startMobileInstall(itemId);
+          });
+
+          triggerApkDownload(item);
+          if (item.apkUrl && item.apkUrl !== "#") {
+            showToast(`${item.title} ready! Notification/Installer par tap kar ke Install confirm karein.`);
+          }
+        }
+      }, 280);
+    }
+
+    function cancelMobileInstall(itemId) {
+      if (activeTimers[itemId]) {
+        clearInterval(activeTimers[itemId]);
+        delete activeTimers[itemId];
+      }
+      render();
+      showToast("Installation cancel kar di gayi.");
+    }
+
     function renderItemsList(category) {
       const filtered = storeData.filter((item) => {
         const matchesCategory = item.category === category;
@@ -361,20 +736,47 @@
         `;
       } else {
         const cards = filtered
-          .map((item) => {
-            const safeUrl = escapeHtml(item.url || "#");
+          .map((item, index) => {
+            const safeUrl = escapeHtml(item.apkUrl || "#");
             const safeIcon = escapeHtml(item.icon || "./icon.png");
+            const delayMs = index * 140;
+            const isInstalled = Boolean(installedState[item.id]);
+
+            let actionButtonHtml = "";
+            if (isMobileDevice) {
+              actionButtonHtml = `
+                <button type="button" class="btn-primary ${isInstalled ? "btn-installed" : "btn-install"}" data-install-id="${escapeHtml(item.id)}">
+                  ${isInstalled ? "Installed • Reinstall" : "Install"}
+                </button>
+              `;
+            } else {
+              actionButtonHtml = `
+                <a class="btn-primary" href="${safeUrl}" download="${escapeHtml(item.id)}.apk" data-desktop-dl="${escapeHtml(item.id)}">
+                  Download APK
+                </a>
+              `;
+            }
+
             return `
-              <article class="card">
+              <article class="card" style="animation-delay: ${delayMs}ms;">
                 <div class="card-top">
-                  <img class="card-icon" src="${safeIcon}" alt="${escapeHtml(item.title)} icon" />
+                  <div class="icon-ring-wrap" id="ring-wrap-${escapeHtml(item.id)}">
+                    <svg class="progress-ring" viewBox="0 0 58 58">
+                      <circle class="progress-ring-bg" cx="29" cy="29" r="26"></circle>
+                      <circle class="progress-ring-fill" id="ring-fill-${escapeHtml(item.id)}" cx="29" cy="29" r="26"></circle>
+                    </svg>
+                    <img class="card-icon" src="${safeIcon}" alt="${escapeHtml(item.title)} icon" />
+                  </div>
                   <div>
                     <div class="card-title">${escapeHtml(item.title)}</div>
-                    <div class="card-meta">${escapeHtml(item.category.toUpperCase())} • v${escapeHtml(item.version || "1.0")}</div>
+                    <div class="card-meta">${escapeHtml(item.category.toUpperCase())} • v${escapeHtml(item.version || "1.0")} • ${escapeHtml(item.size || "15 MB")}</div>
+                    <div class="install-status-text" id="status-${escapeHtml(item.id)}">${isMobileDevice && isInstalled ? "Downloaded / Ready" : ""}</div>
                   </div>
                 </div>
                 <p class="card-desc">${escapeHtml(item.description)}</p>
-                <a class="btn-primary" href="${safeUrl}" target="_blank" rel="noopener noreferrer">Open / Download</a>
+                <div class="action-row" id="actions-${escapeHtml(item.id)}">
+                  ${actionButtonHtml}
+                </div>
               </article>
             `;
           })
@@ -384,12 +786,30 @@
       }
 
       mainContent.innerHTML = `
-        <div class="section-header">
-          <h1>${headingText}</h1>
-          <span class="item-count">${filtered.length} ${filtered.length === 1 ? "item" : "items"}</span>
+        <div class="view-transition">
+          <div class="section-header">
+            <h1>${headingText}</h1>
+            <span class="item-count">${filtered.length} ${filtered.length === 1 ? "item" : "items"}</span>
+          </div>
+          ${bodyHtml}
         </div>
-        ${bodyHtml}
       `;
+
+      document.querySelectorAll("[data-install-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          startMobileInstall(btn.dataset.installId);
+        });
+      });
+
+      document.querySelectorAll("[data-desktop-dl]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const item = storeData.find((x) => x.id === link.dataset.desktopDl);
+          if (item && (!item.apkUrl || item.apkUrl === "#")) {
+            e.preventDefault();
+            showToast(`${item.title} ka APK link abhi set nahi hai (apkUrl mein link lagayein).`);
+          }
+        });
+      });
 
       const emptyPublishBtn = document.getElementById("emptyPublishBtn");
       if (emptyPublishBtn) {
@@ -399,38 +819,44 @@
 
     function renderPublishForm() {
       mainContent.innerHTML = `
-        <div class="section-header">
-          <h1>Publish New Item</h1>
+        <div class="view-transition">
+          <div class="section-header">
+            <h1>Publish New Item</h1>
+          </div>
+          <form class="publish-form" id="publishForm">
+            <p class="notice">
+              Mobile par <strong>Install</strong> (Play Store loading ke saath) aur Laptop/PC par <strong>Download APK</strong> button khud-ba-khud show hoga. Permanent add karne ke liye <code>storeData</code> mein <code>apkUrl</code> ke saath save karein.
+            </p>
+            <div class="form-group">
+              <label for="itemTitle">Name</label>
+              <input type="text" id="itemTitle" required placeholder="Maslan: R/S Browser" />
+            </div>
+            <div class="form-group">
+              <label for="itemCategory">Category</label>
+              <select id="itemCategory">
+                <option value="apps">Apps</option>
+                <option value="games">Games</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="itemVersion">Version</label>
+              <input type="text" id="itemVersion" value="1.0" />
+            </div>
+            <div class="form-group">
+              <label for="itemSize">App Size</label>
+              <input type="text" id="itemSize" value="15 MB" />
+            </div>
+            <div class="form-group">
+              <label for="itemDesc">Description</label>
+              <textarea id="itemDesc" rows="3" required placeholder="Game ya app ke baare mein mukhtasar detail likho..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="itemUrl">Direct APK Download URL (.apk)</label>
+              <input type="text" id="itemUrl" value="#" placeholder="https://.../app.apk" />
+            </div>
+            <button type="submit" class="btn-primary">Add to Store</button>
+          </form>
         </div>
-        <form class="publish-form" id="publishForm">
-          <p class="notice">
-            Yahan add kiya gaya item abhi ke session mein foran dikh jata hai. Sab users ko hamesha dikhane ke liye isay <code>storeData</code> mein add kar ke GitHub par commit karo.
-          </p>
-          <div class="form-group">
-            <label for="itemTitle">Name</label>
-            <input type="text" id="itemTitle" required placeholder="Maslan: R/S Browser" />
-          </div>
-          <div class="form-group">
-            <label for="itemCategory">Category</label>
-            <select id="itemCategory">
-              <option value="apps">Apps</option>
-              <option value="games">Games</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="itemVersion">Version</label>
-            <input type="text" id="itemVersion" value="1.0" />
-          </div>
-          <div class="form-group">
-            <label for="itemDesc">Description</label>
-            <textarea id="itemDesc" rows="3" required placeholder="Game ya app ke baare mein mukhtasar detail likho..."></textarea>
-          </div>
-          <div class="form-group">
-            <label for="itemUrl">Link / Download URL</label>
-            <input type="text" id="itemUrl" value="#" placeholder="https://..." />
-          </div>
-          <button type="submit" class="btn-primary">Add to Store</button>
-        </form>
       `;
 
       const form = document.getElementById("publishForm");
@@ -439,8 +865,9 @@
         const title = document.getElementById("itemTitle").value.trim();
         const category = document.getElementById("itemCategory").value;
         const version = document.getElementById("itemVersion").value.trim() || "1.0";
+        const size = document.getElementById("itemSize").value.trim() || "15 MB";
         const description = document.getElementById("itemDesc").value.trim();
-        const url = document.getElementById("itemUrl").value.trim() || "#";
+        const apkUrl = document.getElementById("itemUrl").value.trim() || "#";
 
         if (!title || !description) return;
 
@@ -449,9 +876,10 @@
           title,
           category,
           version,
+          size,
           description,
           icon: "./icon.png",
-          url
+          apkUrl
         });
 
         setActiveTab(category);
