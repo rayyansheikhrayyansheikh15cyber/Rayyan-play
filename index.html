@@ -72,12 +72,6 @@
       }
     }
 
-    @keyframes spinRing {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
     header {
       background-color: #ffffff;
       border-bottom: 1px solid #e2e8f0;
@@ -280,7 +274,6 @@
       gap: 14px;
     }
 
-    /* Play Store circular progress wrapper around icon */
     .icon-ring-wrap {
       position: relative;
       width: 58px;
@@ -395,7 +388,6 @@
       box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
     }
 
-    /* Play Store green button on Mobile */
     .btn-install {
       background-color: var(--play-green);
     }
@@ -487,7 +479,6 @@
       border-radius: 6px;
     }
 
-    /* Toast notification */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -540,21 +531,9 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
-    // Yahan apni apps aur games ka direct APK download link daalein
-    const storeData = [
-      {
-        id: "rs-browser",
-        title: "R/S Browser",
-        category: "apps",
-        version: "1.0",
-        size: "12 MB",
-        description: "Fast aur lightweight browser app jo Rayyan Play par available hai.",
-        icon: "./icon.png",
-        apkUrl: "#"
-      }
-    ];
+    // Jab tum apni app/game upload karo aur link bhejo, tab yahan items add honge
+    const storeData = [];
 
-    // Automatic Mobile / Android App vs Laptop / Desktop detection
     const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
       navigator.userAgent
     );
@@ -625,7 +604,7 @@
 
     function triggerApkDownload(item) {
       if (!item.apkUrl || item.apkUrl === "#") {
-        showToast(`${item.title} ka APK link abhi set nahi hai (apkUrl mein link lagayein).`);
+        showToast(`${item.title} ka APK link abhi set nahi hai.`);
         return;
       }
       const a = document.createElement("a");
@@ -806,7 +785,7 @@
           const item = storeData.find((x) => x.id === link.dataset.desktopDl);
           if (item && (!item.apkUrl || item.apkUrl === "#")) {
             e.preventDefault();
-            showToast(`${item.title} ka APK link abhi set nahi hai (apkUrl mein link lagayein).`);
+            showToast(`${item.title} ka APK link abhi set nahi hai.`);
           }
         });
       });
@@ -825,11 +804,11 @@
           </div>
           <form class="publish-form" id="publishForm">
             <p class="notice">
-              Mobile par <strong>Install</strong> (Play Store loading ke saath) aur Laptop/PC par <strong>Download APK</strong> button khud-ba-khud show hoga. Permanent add karne ke liye <code>storeData</code> mein <code>apkUrl</code> ke saath save karein.
+              Mobile par <strong>Install</strong> aur Laptop/PC par <strong>Download APK</strong> button khud-ba-khud show hoga. Permanent add karne ke liye <code>storeData</code> mein <code>apkUrl</code> ke saath save karein.
             </p>
             <div class="form-group">
               <label for="itemTitle">Name</label>
-              <input type="text" id="itemTitle" required placeholder="Maslan: R/S Browser" />
+              <input type="text" id="itemTitle" required placeholder="App ya game ka naam" />
             </div>
             <div class="form-group">
               <label for="itemCategory">Category</label>
